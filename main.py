@@ -1,19 +1,20 @@
-dia = int(input("Digite o número do dia da semana (1-7): "))
+# Calculadora simples com match/case
 
-match dia:
-    case 1:
-        print("Domingo")
-    case 2:
-        print("Segunda-feira")
-    case 3:
-        print("Terça-feira")
-    case 4:
-        print("Quarta-feira")
-    case 5:
-        print("Quinta-feira")
-    case 6:
-        print("Sexta-feira")
-    case 7:
-        print("Sábado")
+num1 = float(input("Primeiro número: "))
+operacao = input("Operação (+, -, *, /): ")
+num2 = float(input("Segundo número: "))
+
+match operacao:
+    case "+":
+        print(f"Resultado: {num1 + num2}")
+    case "-":
+        print(f"Resultado: {num1 - num2}")
+    case "*":
+        print(f"Resultado: {num1 * num2}")
+    case "/":
+        if num2 != 0:
+            print(f"Resultado: {num1 / num2}")
+        else:
+            print("Erro: divisão por zero!")
     case _:
-        print("Número inválido! Digite de 1 a 7.")
+        print("Operação inválida!")
