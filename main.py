@@ -1,12 +1,22 @@
-notas = {
-    "Ana": 8.5,
-    "Bruno": 6.0,
-    "Carla": 9.2,
+estoque = {
+    "Notebook": {"preco": 3000.0, "quantidade": 5},
+    "Mouse": {"preco": 50.0, "quantidade": 20},
+    "Teclado": {"preco": 150.0, "quantidade": 0},
 }
 
-# acessar um valor pela chave
-print(f"Nota da Ana: {notas['Ana']}")
+def mostrar_produto(nome):
+    produto = estoque.get(nome)
+    if produto is None:
+        print(f"{nome} não encontrado!")
+        return
+    print(f"{nome}: R$ {produto['preco']:.2f} | Qtd: {produto['quantidade']}")
 
-# percorrer as chaves e os valores
-for nome, nota in notas.items():
-    print(f"{nome} tirou {nota}")
+def valor_total_estoque():
+    total = 0
+    for dados in estoque.values():
+        total += dados["preco"] * dados["quantidade"]
+    return total
+
+mostrar_produto("Mouse")
+mostrar_produto("Monitor")
+print(f"Valor total em estoque: R$ {valor_total_estoque():.2f}")
